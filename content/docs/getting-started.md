@@ -30,14 +30,13 @@ metadata:
   name: spegel
 ---
 apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
+kind: OCIRepository
 metadata:
   name: spegel
   namespace: spegel
 spec:
-  type: "oci"
-  interval: 5m0s
-  url: oci://ghcr.io/spegel-org/helm-charts
+  interval: 10m
+  url: oci://ghcr.io/spegel-org/helm-charts/spegel
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -45,14 +44,10 @@ metadata:
   name: spegel
   namespace: spegel
 spec:
-  interval: 1m
-  chart:
-    spec:
-      chart: spegel
-      interval: 5m
-      sourceRef:
-        kind: HelmRepository
-        name: spegel
+  interval: 5m
+  chartRef:
+    kind: OCIRepository
+    name: spegel
 ```
 
 ## Verify Deployment
